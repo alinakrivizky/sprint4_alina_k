@@ -23,13 +23,34 @@ class TestBooksCollector:
         collector.add_new_book('Гордость и предубеждение и зомби')
         collector.add_new_book('Гордость и предубеждение и зомби')
         assert len(collector.get_books_genre()) == 1
+        
     @pytest.mark.parametrize('name, genre', [   
         ('Гордость и предубеждение и зомби', 'Ужасы'),
         ('Что делать, если ваш кот хочет вас убить', 'Комедии'),
         ('Гарри Поттер', 'Фантастика'),
-        ('Муму', 'Детективы'),
+        ('Муму', 'Комедии'),
         ('Городок в табакерке', 'Мультфильмы')
 
+    ])
+    def test_get_book_genre_returns_genre_by_book_name(self, name, genre):
+        collector = BooksCollector()
+        collector.add_new_book(name)
+        collector.set_book_genre(name, genre)
+        assert collector.get_book_genre(name) == genre
+    def test_get_books_genre_returns_dictionary_with_books_and_genres(self):
+        collector = BooksCollector()
+        collector.add_new_book('Гордость и предубеждение и зомби')
+        collector.add_new_book('Что делать, если ваш кот хочет вас убить')
+        collector.set_book_genre('Гордость и предубеждение и зомби', 'Ужасы')
+        collector.set_book_genre('Что делать, если ваш кот хочет вас убить', 'Комедии')
+        expected_books_genre = {
+            'Гордость и предубеждение и зомби': 'Ужасы',
+            'Что делать, если ваш кот хочет вас убить': 'Комедии'
+        }
+        assert collector.get_books_genre() == expected_books_genre
+    @pytest.mark.parametrize('name, genre', [
+    ('Гарри Поттер', 'Фантастика'),
+    ('Городок в табакерке', 'Мультфильмы')
     ])
     def test_set_book_genre_valid_genre(self, name, genre):
         collector = BooksCollector()
